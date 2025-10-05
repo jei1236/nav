@@ -1,0 +1,12 @@
+<robot name="my_car_camera" xmlns:xacro="http://wiki.ros.org/xacro">
+    <!--包含惯性矩阵-->
+    <xacro:include filename="head.xacro" />
+    <!--组成-->
+    <xacro:include filename="demo01_disk.xacro" />
+    <xacro:include filename="demo02_camera.xacro" />
+    <xacro:include filename="demo03_laser.xacro" />
+    <xacro:include filename="move.xacro" />
+    <xacro:include filename="laser.xacro" />
+    <xacro:include filename="camera.xacro" />
+    <xacro:include filename="kinect.xacro" />
+</robot>

@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC   -shared -Wl,-soname,libdiff_drive_navigation.so -o /home/h/work/roscar/rosnav/devel/lib/libdiff_drive_navigation.so CMakeFiles/diff_drive_navigation.dir/src/astar_planner.cpp.o CMakeFiles/diff_drive_navigation.dir/src/pid_controller.cpp.o 

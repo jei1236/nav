@@ -1,0 +1,8 @@
+prefix=/home/h/work/roscar/rosnav/install
+
+Name: diff_drive_navigation
+Description: Description of diff_drive_navigation
+Version: 0.0.0
+Cflags: -I${prefix}/include -I/usr/include
+Libs: -L${prefix}/lib -ldiff_drive_navigation /usr/lib/x86_64-linux-gnu/libboost_system.so.1.71.0
+Requires: roscpp std_msgs geometry_msgs nav_msgs tf sensor_msgs

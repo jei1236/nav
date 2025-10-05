@@ -1,0 +1,54 @@
+<launch>
+  <!-- 1. 添加关节状态和机器人状态发布节点 -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  
+  <!-- 2. 点云坐标系变换 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="static_transform_publisher" 
+        args="0 0 0 -1.57 0 -1.57 /support /support_depth" />
+
+  <!-- 3. 启动地图服务器（加载预先保存的地图） -->
+  <arg name="map" default="nav_map.yaml" />
+  <node name="map_server" pkg="map_server" type="map_server" 
+        args="$(find urdf_gazebo)/map/$(arg map)" output="screen"/>
+
+  <!-- 4. 添加AMCL定位节点（关键） -->
+  <node pkg="amcl" type="amcl" name="amcl" output="screen">
+    <param name="use_map_topic" value="true"/>
+    <param name="odom_model_type" value="diff"/>
+    <param name="alpha1" value="0.2"/>
+    <param name="alpha2" value="0.2"/>
+    <param name="alpha3" value="0.2"/>
+    <param name="alpha4" value="0.2"/>
+    <param name="num_particles" value="1000"/>
+    <param name="update_min_d" value="0.25"/>
+    <param name="update_min_a" value="0.5"/>
+    <param name="transform_tolerance" value="0.1"/>
+  </node>
+
+  <!-- 5. 启动导航节点 -->
+  <node pkg="diff_drive_navigation" type="navigation_node" name="navigation_node" output="screen">
+    <param name="waypoint_threshold" value="0.2"/>
+    <param name="angle_threshold" value="0.5"/>
+    <param name="rate" value="10.0"/>
+    
+    <!-- PID控制器参数 -->
+    <param name="kp_linear" value="2"/>
+    <param name="ki_linear" value="0.1"/>
+    <param name="kd_linear" value="0.1"/>
+    
+    <param name="kp_angular" value="1.0"/>
+    <param name="ki_angular" value="0.0"/>
+    <param name="kd_angular" value="0.2"/>
+    
+    <!-- 速度限制 -->
+    <param name="max_linear" value="0.5"/>
+    <param name="min_linear" value="-0.2"/>
+    <param name="max_angular" value="1.0"/>
+    <param name="min_angular" value="-1.0"/>
+  </node>
+
+  <!-- 6. 启动Rviz可视化 -->
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find urdf_gazebo)/config/car.rviz"/>
+</launch>
+    

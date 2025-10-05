@@ -1,0 +1,7 @@
+<launch>
+  <node name="simple_velocity_controller" pkg="controller" type="simple_velocity_controller" output="screen">
+    <param name="linear_vel" value="0" />   <!-- 前进速度 -->
+    <param name="angular_vel" value="0.1" />  <!-- 旋转速度 -->
+    <param name="publish_rate" value="10.0" />
+  </node>
+</launch>

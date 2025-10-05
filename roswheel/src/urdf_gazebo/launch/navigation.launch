@@ -1,0 +1,45 @@
+<launch>
+    <!-- 1. 加载YAML参数配置文件（正确使用<rosparam>，而非<param>+xacro） -->
+    <!-- 注意：确保 navigation_params.yaml 实际路径是 $(find nav01)/config/...（根据你的文件位置调整） -->
+    <rosparam command="load" 
+              file="$(find urdf_gazebo)/config/navigation_params.yaml" 
+              ns="navigation_params"/>  <!-- ns：给参数加命名空间，避免与其他参数冲突 -->
+
+    <!-- 2. 启动导航核心节点（改用成对<node>标签，允许嵌套<param>） -->
+    <node name="nav01"  
+          pkg="nav01" 
+          type="nav01"     
+          output="screen">  <!-- 关键：去掉末尾的/，改为成对标签的开始 -->
+        
+        <param name="pid/linear_kp" value="${param navigation_params/pid/linear_kp}"/>
+        <param name="pid/linear_ki" value="${param navigation_params/pid/linear_ki}"/>
+        <param name="pid/linear_kd" value="${param navigation_params/pid/linear_kd}"/>
+        <param name="pid/angular_kp" value="${param navigation_params/pid/angular_kp}"/>
+        <param name="pid/angular_ki" value="${param navigation_params/pid/angular_ki}"/>
+        <param name="pid/angular_kd" value="${param navigation_params/pid/angular_kd}"/>
+
+        <!-- 从参数服务器读取A*路径规划参数 -->
+        <param name="astar/grid_resolution" value="${param navigation_params/astar/grid_resolution}"/>
+        <param name="astar/obstacle_radius" value="${param navigation_params/astar/obstacle_radius}"/>
+        <param name="astar/goal_tolerance" value="${param navigation_params/astar/goal_tolerance}"/>
+
+        <!-- 导航目标点（私有参数，仅当前节点可见） -->
+        <param name="goal/x" value="0"/>  <!-- 目标点X坐标 -->
+        <param name="goal/y" value="3.0"/>  <!-- 目标点Y坐标 -->
+
+    </node>  <!-- 关键：成对闭合标签 -->
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+    <!-- 3. 启动RViz并加载预设配置（包名改为nav01，与实际包名一致） -->
+    <!-- 注意：若navigation_rviz.rviz尚未创建，先在nav01/config/目录下新建，或暂时注释这部分 -->
+    <node name="rviz"
+          pkg="rviz"
+          type="rviz"
+          args="-d $(find urdf_gazebo)/config/car.rviz" 
+          output="screen"/>  <!-- 注释格式修正：去掉# --><!-- 包名改为nav01 -->
+
+    <!-- 4. 发布静态TF变换（base_link→odom，无偏移；若有实际偏移，修改args中的6个数值） -->
+    <!-- args格式：x y z roll pitch yaw 父坐标系 子坐标系 -->
+    
+
+</launch>

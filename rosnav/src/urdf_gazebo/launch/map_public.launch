@@ -1,0 +1,22 @@
+<launch>
+  <!-- 1. 添加关节状态和机器人状态发布节点 -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  
+  <!-- 2. 点云坐标系变换 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="static_transform_publisher" 
+        args="0 0 0 -1.57 0 -1.57 /support /support_depth" />
+
+  <!-- 3. 启动SLAM以创建地图 -->
+  <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
+    <param name="base_frame" value="base_footprint"/>
+    <param name="map_frame" value="map"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="map_update_interval" value="5.0"/>
+    <param name="maxUrange" value="5.0"/>
+    <!-- 其他gmapping参数保持不变 -->
+  </node>
+
+  <!-- 4. 启动Rviz可视化 -->
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find urdf_gazebo)/config/car.rviz"/>
+</launch>

@@ -1,0 +1,2 @@
+core/controller/controller:core/nav01:urdf_gazebo
+-DCATKIN_DEVEL_PREFIX=/home/h/work/roscar/roswheel/devel -DCMAKE_INSTALL_PREFIX=/home/h/work/roscar/roswheel/install -G Unix Makefiles

@@ -1,0 +1,2 @@
+core/diff_drive_navigation:urdf_gazebo
+-DCATKIN_DEVEL_PREFIX=/home/h/work/roscar/rosnav/devel -DCMAKE_INSTALL_PREFIX=/home/h/work/roscar/rosnav/install -G Unix Makefiles

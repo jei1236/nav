@@ -1,0 +1,8 @@
+prefix=/home/h/work/roscar/roswheel/install
+
+Name: nav01
+Description: Description of nav01
+Version: 0.0.0
+Cflags: -I${prefix}/include
+Libs: -L${prefix}/lib -lnav01
+Requires: roscpp std_msgs nav_msgs sensor_msgs geometry_msgs tf2 tf2_ros tf2_geometry_msgs

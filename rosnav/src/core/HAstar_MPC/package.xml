@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>HAstar_MPC</name>
+  <version>0.0.0</version>
+  <description>Hybrid A* path planning with MPC control for differential drive robot</description>
+  <maintainer email="3468827362@qq.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>tf</depend>
+  <depend>tf2_ros</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>rviz</depend>
+  <depend>gmapping</depend>
+
+  <build_depend>eigen3</build_depend>
+  <exec_depend>eigen3</exec_depend>
+  <build_depend>libqpoases-dev</build_depend>
+  <exec_depend>libqpoases-dev</exec_depend>
+
+  <build_depend>catkin</build_depend>
+  <build_export_depend>roscpp</build_export_depend>
+  <exec_depend>roscpp</exec_depend>
+
+  <export>
+  </export>
+</package>
